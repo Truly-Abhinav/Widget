@@ -4,23 +4,29 @@
         <shape android:shape="rectangle">
             <corners android:radius="28dp" />
             <gradient android:type="linear" android:angle="315"
-                android:startColor="#D91E2233" android:endColor="#D90B0D14" />
-            <stroke android:width="1dp" android:color="#38FFFFFF" />
+                android:startColor="#14FFFFFF" android:endColor="#2E0B0D14" />
+            <stroke android:width="1dp" android:color="#4DFFFFFF" />
         </shape>
     </item>
-    <item android:bottom="70dp">
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="95dp">
         <shape android:shape="rectangle">
-            <corners android:topLeftRadius="28dp" android:topRightRadius="28dp"
+            <corners android:topLeftRadius="27dp" android:topRightRadius="27dp"
                 android:bottomLeftRadius="60dp" android:bottomRightRadius="60dp" />
             <gradient android:type="linear" android:angle="270"
+                android:startColor="#38FFFFFF" android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:right="1dp" android:bottom="1dp" android:top="110dp">
+        <shape android:shape="rectangle">
+            <corners android:bottomLeftRadius="27dp" android:bottomRightRadius="27dp" />
+            <gradient android:type="linear" android:angle="90"
                 android:startColor="#26FFFFFF" android:endColor="#00FFFFFF" />
         </shape>
     </item>
-    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
         <shape android:shape="rectangle">
-            <corners android:radius="27dp" />
-            <gradient android:type="linear" android:angle="45"
-                android:startColor="#00FFFFFF" android:centerColor="#0A9DB4FF" android:endColor="#14B69CFF" />
+            <corners android:radius="26dp" />
+            <stroke android:width="0.75dp" android:color="#1AFFFFFF" />
         </shape>
     </item>
 </layer-list>
