@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Glass Time</string>
+    <string name="widget_desc">Today\'s screen time, hourly usage and top apps.</string>
+</resources>
