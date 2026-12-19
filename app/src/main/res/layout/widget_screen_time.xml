@@ -59,7 +59,7 @@
                     android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end" android:layout_marginTop="1dp" />
             </LinearLayout>
         </LinearLayout>
-            <View android:layout_width="6dp" android:layout_height="match_parent" />
+            <FrameLayout android:layout_width="6dp" android:layout_height="match_parent" />
         <LinearLayout
             android:id="@+id/tile_opened"
             android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
