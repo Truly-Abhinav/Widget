@@ -81,7 +81,7 @@ object WidgetRenderer {
         val chartW = ((wDp - 28) * dens).toInt().coerceAtLeast(200)
         val chartH = ((hDp - 28 - 47 - 50 - 12).coerceAtLeast(34) * dens).toInt()
         val hour = java.time.LocalTime.now().hour
-        rv.setImageViewBitmap(R.id.chart, ChartRenderer.render(s.hours, hour, chartW, chartH, dens))
+        rv.setImageViewBitmap(R.id.chart, GlassChart.render(s.hours, hour, chartW, chartH, dens))
 
         tile(ctx, rv, s.mostUsed, R.id.used_icon, R.id.used_name, R.id.used_detail) { Fmt.dur(it.fgMs) }
         tile(ctx, rv, s.mostOpened, R.id.opened_icon, R.id.opened_name, R.id.opened_detail) { Fmt.opens(it.launches) }
