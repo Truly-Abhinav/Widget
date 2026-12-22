@@ -6,7 +6,6 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.*
 import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
@@ -14,8 +13,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.max
-import kotlin.math.min
 
 class ScreenTimeWidget : AppWidgetProvider() {
     override fun onEnabled(context: Context) = Scheduler.ensure(context)
@@ -72,10 +69,15 @@ object WidgetRenderer {
 
         val d = Fmt.delta(s.todayMs, s.yesterdaySameMs)
         rv.setTextViewText(R.id.delta, d?.first ?: "No yesterday data")
+        rv.setInt(
+            R.id.delta, "setBackgroundResource",
+            when (d?.second) { -1 -> R.drawable.pill_good; 1 -> R.drawable.pill_warn; else -> R.drawable.pill_bg },
+        )
         rv.setTextColor(
             R.id.delta,
-            when (d?.second) { -1 -> 0xFF6EE7A8.toInt(); 1 -> 0xFFFFB86B.toInt(); else -> 0xCCFFFFFF.toInt() },
+            when (d?.second) { -1 -> 0xFF1E9E4A.toInt(); 1 -> 0xFFC2670A.toInt(); else -> 0xFF5B5F66.toInt() },
         )
+        rv.setImageViewBitmap(R.id.hdr_icon, GlassChart.headerIcon(((15 * ctx.resources.displayMetrics.density).toInt() * 2).coerceAtLeast(40)))
 
         val dens = ctx.resources.displayMetrics.density
         val chartW = ((wDp - 28) * dens).toInt().coerceAtLeast(200)
@@ -99,49 +101,5 @@ object WidgetRenderer {
         if (bmp != null) rv.setImageViewBitmap(iconId, bmp) else rv.setImageViewResource(iconId, R.drawable.icon_placeholder)
         rv.setTextViewText(nameId, row.label)
         rv.setTextViewText(detailId, detail(row))
-    }
-}
-
-object ChartRenderer {
-    fun render(hours: LongArray, currentHour: Int, w: Int, h: Int, d: Float): Bitmap {
-        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp)
-        val labelH = 11f * d
-        val chartH = h - labelH - 4f * d
-        val slot = w / 24f
-        val bw = slot * 0.56f
-        val maxV = max(hours.maxOrNull() ?: 0L, 20 * 60_000L).toFloat()
-        val p = Paint(Paint.ANTI_ALIAS_FLAG)
-
-        p.color = 0x14FFFFFF; p.strokeWidth = 0.75f * d
-        c.drawLine(0f, chartH, w.toFloat(), chartH, p)
-
-        for (i in 0..23) {
-            val x = i * slot + (slot - bw) / 2f
-            val v = hours[i]
-            val future = i > currentHour
-            val bh = if (v > 0) max(bw, chartH * (v / maxV)) else bw
-            val top = chartH - bh
-            if (v <= 0) {
-                p.shader = null; p.color = if (future) 0x0AFFFFFF else 0x1FFFFFFF
-            } else {
-                val cur = i == currentHour
-                p.shader = LinearGradient(
-                    0f, top, 0f, chartH,
-                    if (cur) 0xFFFFFFFF.toInt() else 0xFFA5D3FF.toInt(),
-                    if (cur) 0xFFB9C6FF.toInt() else 0xFF7C83FF.toInt(),
-                    Shader.TileMode.CLAMP,
-                )
-            }
-            c.drawRoundRect(RectF(x, top, x + bw, chartH), bw / 2f, bw / 2f, p)
-        }
-        p.shader = null
-        p.color = 0x73FFFFFF; p.textSize = 8f * d; p.textAlign = Paint.Align.CENTER
-        listOf(0 to "12a", 6 to "6a", 12 to "12p", 18 to "6p").forEach { (hr, t) ->
-            val tw = p.measureText(t)
-            val x = min(max((hr + 0.5f) * slot, tw / 2f), w - tw / 2f)
-            c.drawText(t, x, h - 1f * d, p)
-        }
-        return bmp
     }
 }

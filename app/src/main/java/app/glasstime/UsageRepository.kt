@@ -39,7 +39,7 @@ object Fmt {
             val s = sb.length
             sb.append(unit)
             sb.setSpan(RelativeSizeSpan(0.5f), s, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            sb.setSpan(ForegroundColorSpan(0x99FFFFFF.toInt()), s, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(ForegroundColorSpan(0xCC111214.toInt()), s, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
         if (h > 0) { part("$h", "h"); sb.append(" "); part("%02d".format(mm), "m") } else part("$mm", "m")
         return sb
