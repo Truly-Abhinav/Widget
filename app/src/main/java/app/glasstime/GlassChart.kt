@@ -34,7 +34,7 @@ object GlassChart {
         val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x40405A78; maskFilter = BlurMaskFilter(2f * d, BlurMaskFilter.Blur.NORMAL) }
         val fill = Paint(Paint.ANTI_ALIAS_FLAG)
         val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 0.7f * d; color = 0x66FFFFFF }
-        val spec = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x8CFFFFFF }
+        val spec = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x8CFFFFFF.toInt() }
 
         for (i in 0 until n) {
             val v = buckets[i]
