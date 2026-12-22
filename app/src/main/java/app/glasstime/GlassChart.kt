@@ -1,6 +1,8 @@
 package app.glasstime
 
+import android.content.Context
 import android.graphics.*
+import androidx.core.graphics.drawable.toBitmap
 import kotlin.math.max
 import kotlin.math.min
 
@@ -31,10 +33,7 @@ object GlassChart {
         val base = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeWidth = 1f * d; color = 0x55607080 }
         c.drawLine(0f, chartH, w.toFloat(), chartH, base)
 
-        val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x40405A78; maskFilter = BlurMaskFilter(2f * d, BlurMaskFilter.Blur.NORMAL) }
         val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-        val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 0.7f * d; color = 0x66FFFFFF }
-        val spec = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x8CFFFFFF.toInt() }
 
         for (i in 0 until n) {
             val v = buckets[i]
@@ -48,17 +47,11 @@ object GlassChart {
             val cur = i == curB
             fill.shader = LinearGradient(
                 0f, top, 0f, chartH,
-                if (cur) 0xFFB4D2F4.toInt() else 0xFFB3C6D9.toInt(),
-                if (cur) 0xFF5F92D2.toInt() else 0xFF7C97B3.toInt(),
+                if (cur) 0xFF8DB5E6.toInt() else 0xFF8FA6BF.toInt(),
+                if (cur) 0xFF6A9AD6.toInt() else 0xFF7C97B3.toInt(),
                 Shader.TileMode.CLAMP,
             )
-            c.drawRoundRect(RectF(x, top + 1.2f * d, x + bw, chartH + 1.2f * d), r, r, shadow)
             c.drawRoundRect(rect, r, r, fill)
-            c.drawRoundRect(rect, r, r, edge)
-            if (bh > bw * 1.8f) {
-                val sx = x + bw * 0.22f
-                c.drawRoundRect(RectF(sx, top + bw * 0.5f, sx + bw * 0.16f, top + min(bh * 0.7f, bw * 4f)), bw * 0.08f, bw * 0.08f, spec)
-            }
         }
 
         val label = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -93,4 +86,25 @@ object GlassChart {
         c.drawRoundRect(RectF(cx - half - s * 0.04f, bot, cx + half + s * 0.04f, bot + s * 0.06f), s * 0.03f, s * 0.03f, p)
         return bmp
     }
+
+    /** App icon in a calm blue-grey duotone so it matches the widget palette. */
+    fun tonedIcon(ctx: Context, pkg: String, px: Int): Bitmap? = runCatching {
+        val src = ctx.packageManager.getApplicationIcon(pkg).toBitmap(px, px, Bitmap.Config.ARGB_8888)
+        val out = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        c.drawRoundRect(0f, 0f, px.toFloat(), px.toFloat(), px * 0.24f, px * 0.24f, p)
+        // luminance -> gradient from deep slate (63,88,115) to pale ice (227,236,247)
+        val kr = (227 - 63) / 255f; val kg = (236 - 88) / 255f; val kb = (247 - 115) / 255f
+        val m = ColorMatrix(floatArrayOf(
+            0.299f * kr, 0.587f * kr, 0.114f * kr, 0f, 63f,
+            0.299f * kg, 0.587f * kg, 0.114f * kg, 0f, 88f,
+            0.299f * kb, 0.587f * kb, 0.114f * kb, 0f, 115f,
+            0f, 0f, 0f, 1f, 0f,
+        ))
+        p.colorFilter = ColorMatrixColorFilter(m)
+        p.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
+        c.drawBitmap(src, 0f, 0f, p)
+        out
+    }.getOrNull()
 }

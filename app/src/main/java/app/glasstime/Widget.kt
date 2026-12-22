@@ -97,7 +97,7 @@ object WidgetRenderer {
             rv.setTextViewText(detailId, "No data yet")
             return
         }
-        val bmp = Apps.icon(ctx, row.pkg, 96)
+        val bmp = GlassChart.tonedIcon(ctx, row.pkg, 96)
         if (bmp != null) rv.setImageViewBitmap(iconId, bmp) else rv.setImageViewResource(iconId, R.drawable.icon_placeholder)
         rv.setTextViewText(nameId, row.label)
         rv.setTextViewText(detailId, detail(row))
